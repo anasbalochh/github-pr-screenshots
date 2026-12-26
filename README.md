@@ -6,6 +6,8 @@
 
 ![A pull request comment with a before and after table](demo/comment.png)
 
+[See it on a real pull request](https://github.com/anasbalochh/github-pr-screenshots/pull/3)
+
 ```yaml
 permissions:
   contents: write
