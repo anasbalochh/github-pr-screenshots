@@ -1,0 +1,38 @@
+name: Demo
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  screenshots:
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take the screenshots
+        run: |
+          for version in old new; do
+            mkdir -p shots/$version
+            for page in demo/$version/*.html; do
+              google-chrome --headless --no-sandbox --hide-scrollbars --window-size=480,420 \
+                --screenshot="shots/$version/$(basename "$page" .html).png" "file://$PWD/$page"
+            done
+          done
+      - uses: ./
+        id: shots
+        with:
+          before: shots/old
+          after: shots/new
+          title: Visual changes
+          width: 320
+      - run: echo "changed=${{ steps.shots.outputs.changed }} ${{ steps.shots.outputs.comment-url }}"
+  cleanup:
+    if: github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          cleanup: true

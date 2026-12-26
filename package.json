@@ -1,0 +1,13 @@
+{
+  "name": "github-pr-screenshots",
+  "version": "1.0.0",
+  "description": "Post screenshots and before/after images to a GitHub pull request from CI or an AI agent, with GITHUB_TOKEN and no extra branch",
+  "type": "module",
+  "bin": { "github-pr-screenshots": "src/cli.mjs" },
+  "files": ["src", "action.yml"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=22" },
+  "keywords": ["github", "pull-request", "screenshot", "image-upload", "github-actions", "visual-regression", "playwright", "cypress", "ai-agents"],
+  "repository": "github:anasbalochh/github-pr-screenshots",
+  "license": "MIT"
+}

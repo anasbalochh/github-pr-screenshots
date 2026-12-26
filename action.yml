@@ -1,0 +1,44 @@
+name: GitHub PR Screenshots
+description: Post screenshots and before/after images in a pull request comment with GITHUB_TOKEN. No extra branch, no image host.
+author: anasbalochh
+branding:
+  icon: image
+  color: green
+inputs:
+  files:
+    description: Images, folders or glob patterns, one per line
+  before:
+    description: Folder with the old images, to show a before/after table
+  after:
+    description: Folder with the new images
+  title:
+    description: Heading of the comment
+    default: Screenshots
+  key:
+    description: Name of the comment. Use a different one for each comment on the same pull request
+    default: default
+  width:
+    description: Width of each image in pixels
+  comment:
+    description: Set to false to only upload, and use the outputs yourself
+    default: 'true'
+  cleanup:
+    description: Set to true to delete the stored images of this pull request
+    default: 'false'
+  pr:
+    description: Pull request number (default is the one that started the workflow)
+  token:
+    description: A token with contents and pull-requests write permission
+    default: ${{ github.token }}
+outputs:
+  markdown:
+    description: The Markdown with the images
+  urls:
+    description: The image URLs, one per line
+  comment-url:
+    description: The URL of the comment
+  changed:
+    description: With before and after, whether any image differs
+runs:
+  using: node24
+  main: src/action.mjs
