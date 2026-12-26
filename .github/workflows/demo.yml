@@ -20,7 +20,7 @@ jobs:
                 --screenshot="shots/$version/$(basename "$page" .html).png" "file://$PWD/$page"
             done
           done
-      - uses: ./
+      - uses: anasbalochh/github-pr-screenshots@v1
         id: shots
         with:
           before: shots/old
@@ -33,6 +33,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ./
+      - uses: anasbalochh/github-pr-screenshots@v1
         with:
           cleanup: true
